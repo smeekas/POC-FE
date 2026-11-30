@@ -6,11 +6,15 @@ import { useProfile } from '../../../context/ProfileContext';
 import PlanSelection from '../components/PlanSelection';
 import { usePlanUsage } from '../hooks/usePlanUsage';
 import styles from './Upgrade.module.css';
+import { useFeatureValue } from '../../../hooks/useFeatureValue';
 
 function UpgradePage() {
   const { profile } = useProfile();
   const { data: planUsage, isLoading: isPlanLoading } = usePlanUsage();
   const navigate = useNavigate();
+  const maxDocuments = useFeatureValue<number>('documents');
+  const maxUsers = useFeatureValue<number>('org_members');
+const hasTags = useFeatureValue<boolean>('document_tags');
 
   /* The profile already carries the tenant's own plan in full, so the header needs
      nothing from the plan list; `PlanSelection` fetches that for the cards. A platform
@@ -44,13 +48,12 @@ function UpgradePage() {
           {currentPlan && !isPlanLoading && planUsage && (
             <p className={styles.usage}>
               <span>
-                {planUsage.data.data.user} / {currentPlan.max_user} users
+                {planUsage.data.data.user} / {maxUsers} users
               </span>
               <span>
-                {planUsage.data.data.document} / {currentPlan.max_documents}{' '}
-                documents
+                {planUsage.data.data.document} / {maxDocuments} documents
               </span>
-              <span>{currentPlan.tags ? 'Tags on documents' : 'No tags'}</span>
+              <span>{hasTags ? 'Tags on documents' : 'No tags'}</span>
             </p>
           )}
         </div>

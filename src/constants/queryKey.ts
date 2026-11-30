@@ -21,5 +21,5 @@ export enum QueryKey {
   Features = 'features',
   TenantDetail = 'tenantDetail',
   TenantFeatures = 'tenantFeatures',
-
+  ImportDocument = 'importDocument',
 }

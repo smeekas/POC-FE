@@ -1,0 +1,120 @@
+/* The native file input is hidden; the dropzone is what people see and click. */
+.input {
+  display: none;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mantine-spacing-xs);
+  min-height: 14rem;
+  padding: var(--mantine-spacing-xl);
+  border: 2px dashed var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-default);
+  color: var(--mantine-color-dimmed);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+
+  &:hover {
+    border-color: var(--mantine-primary-color-filled);
+    background-color: var(--mantine-color-default-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mantine-primary-color-filled);
+    outline-offset: 2px;
+  }
+}
+
+.icon {
+  color: var(--mantine-primary-color-filled);
+}
+
+.title {
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-md);
+  font-weight: 600;
+}
+
+.hint {
+  font-size: var(--mantine-font-size-sm);
+}
+
+.uploadTrigger {
+  display: flex;
+  width: 100%;
+  margin-top: var(--mantine-spacing-xl);
+  justify-content: space-between;
+}
+
+/* Each direct child is a card, matching Mantine's bordered Paper (as in StatCard). */
+.uploadInfo {
+  display: grid;
+  grid-template-columns: 4fr 3fr;
+  margin-top: var(--mantine-spacing-xl);
+  gap: var(--mantine-spacing-md);
+
+  & > div {
+    padding: var(--mantine-spacing-md);
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: var(--mantine-radius-md);
+    background-color: var(--mantine-color-body);
+    box-shadow: var(--mantine-shadow-xs);
+  }
+
+  & h3 {
+    margin: 0 0 var(--mantine-spacing-xs);
+    color: var(--mantine-color-text);
+    font-size: var(--mantine-font-size-md);
+    font-weight: 600;
+  }
+
+  & p {
+    margin: 0;
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-sm);
+    line-height: 1.55;
+  }
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--mantine-font-size-sm);
+  }
+
+  & th,
+  & td {
+    padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+    border-bottom: 1px solid var(--mantine-color-default-border);
+    text-align: left;
+  }
+
+  & th {
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Column names read as code: they must match the CSV header exactly. */
+  & td:first-child {
+    font-family: var(--mantine-font-family-monospace);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  & tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  @media (max-width: 48em) {
+    grid-template-columns: 1fr;
+  }
+}

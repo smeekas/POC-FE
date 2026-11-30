@@ -1,5 +1,4 @@
 import type { TenantFeatureItem } from '../../dto/feature.dto';
-import CustomSelect from '../../../../components/ui/Select/CustomSelect';
 import styles from './FeatureRowExpand.module.css';
 import {
   Duration,

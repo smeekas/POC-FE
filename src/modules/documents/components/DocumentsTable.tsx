@@ -1,4 +1,4 @@
-import { Group } from '@mantine/core';
+import { Button, Group } from '@mantine/core';
 import { useNavigate } from 'react-router';
 
 import DataTable from '../../../components/common/DataTable/DataTable';
@@ -10,8 +10,8 @@ import { getDocumentColumns } from '../columns/documents.columns';
 import useGetDocuments from '../hooks/useGetDocuments';
 import { ActionButton } from '../../../components/ui/ActionButton';
 import { LimitGuard } from '../../../guards/LimitGuard';
-import { usePlan } from '../../../hooks/usePlan';
 import DocumentFilters from './DocumentFilters';
+import { useFeatureValue } from '../../../hooks/useFeatureValue';
 
 /**
  * The document list itself: owns its paging and sorting params, fetches against them and
@@ -22,11 +22,11 @@ export const DocumentsTable = () => {
   const { data, isLoading, isRefetching } = useGetDocuments(filterObj);
   const documents = data?.data?.data || [];
   const metaData = data?.data?.meta;
-  const { tags } = usePlan();
+  const tags = useFeatureValue<boolean>('document_tags');
   const navigate = useNavigate();
   return (
     <>
-      <LimitGuard feature='document' />
+      <LimitGuard feature='documents' />
       {/* Pushed to the right edge: the primary action sits opposite the page title,
           clear of the column the table reads down. */}
       <Group justify='space-between' mb='sm'>
@@ -34,13 +34,18 @@ export const DocumentsTable = () => {
 
         {/* created by email filter */}
         {/* t ag filter */}
-        <ActionButton
-          feature='document'
-          onClick={() => navigate(ROUTE_PATHS.CREATE_DOCUMENT)}
-          role='link'
-        >
-          Create document
-        </ActionButton>
+        <Group>
+          <ActionButton
+            feature='documents'
+            onClick={() => navigate(ROUTE_PATHS.CREATE_DOCUMENT)}
+            role='link'
+          >
+            Create document
+          </ActionButton>
+          <Button onClick={() => navigate(ROUTE_PATHS.IMPORT_DOCUMENT)}>
+            Import
+          </Button>
+        </Group>
       </Group>
 
       <DataTable
@@ -48,7 +53,7 @@ export const DocumentsTable = () => {
         onSort={(key, value) =>
           changeParams(PaginationEnum.OrderBy, `${key}:${value}`)
         }
-        columns={getDocumentColumns(sortedColumns, tags)}
+        columns={getDocumentColumns(sortedColumns, !!tags)}
         onRowClick={(doc) => navigate(ROUTE_PATHS.EDIT_DOCUMENT(doc.id))}
         row={documents}
       />
