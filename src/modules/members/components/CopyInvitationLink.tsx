@@ -1,5 +1,5 @@
 import { Button, Group, Modal, TextInput } from '@mantine/core';
-import { CopyIcon } from '@radix-ui/react-icons';
+import { CopyIcon } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 
@@ -40,12 +40,12 @@ function CopyInvitationLink({ link }: CopyInvitationLinkProps) {
           }}
         />
         <Button
-          size='md'
+          size='sm'
           className={styles['copy-button']}
           aria-label='Copy invitation link'
           onClick={copyText}
         >
-          <CopyIcon />
+          <CopyIcon size={16} />
         </Button>
       </Group>
 

@@ -3,6 +3,7 @@ import type { IndividualPlan } from '../onboarding.dto';
 import styles from './Plans.module.css';
 import { useTenantUser } from '../../../hooks/useTenantUser';
 import { UserRole } from '../../../constants/role';
+import { XIcon } from 'lucide-react';
 
 type PlansProps = {
   plans: IndividualPlan[];
@@ -20,6 +21,7 @@ function Plans({ plans, currentPlanId, onUpgrade, isPending }: PlansProps) {
   const allPlans = isAdmin
     ? plans
     : plans.filter((planItem) => planItem.id === currentPlanId);
+
   return (
     <ul className={styles.planList}>
       {allPlans.map((planItem) => {
@@ -52,11 +54,23 @@ function Plans({ plans, currentPlanId, onUpgrade, isPending }: PlansProps) {
             </p>
 
             <ul className={styles.featureList}>
-              <li>{planItem.max_user} Users</li>
-              <li>{planItem.max_documents} Documents</li>
-              <li className={planItem.tags ? undefined : styles.featureOff}>
-                {planItem.tags ? 'Tags on documents' : 'No tags'}
-              </li>
+              {planItem.features
+                .toSorted((a, b) => a.key.localeCompare(b.key))
+                .reverse()
+                .map((featureItem) => {
+                  if (typeof featureItem.value === 'boolean') {
+                    return (
+                      <li key={featureItem.key} className={styles.feature}>
+                        <XIcon /> <span> {featureItem.name}</span>
+                      </li>
+                    );
+                  }
+                  return (
+                    <li key={featureItem.key}>
+                      {featureItem.value} {featureItem.name}
+                    </li>
+                  );
+                })}
             </ul>
 
             {

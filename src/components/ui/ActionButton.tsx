@@ -2,8 +2,7 @@ import { Box, Button, Tooltip, type ButtonProps } from '@mantine/core';
 import type { ComponentPropsWithoutRef } from 'react';
 
 import { useFeature, type PlanFeature } from '../../hooks/useFeature';
-import { usePlan } from '../../hooks/usePlan';
-import { getLimitReachedMessage } from '../../utils/plan';
+import { useLimitMessage } from '../../hooks/useLimitMessage';
 
 /* Mantine's Button is polymorphic, so its props come from `ButtonProps` plus the
    intrinsic button attributes rather than from `ComponentProps<typeof Button>`. */
@@ -22,7 +21,7 @@ export const ActionButton = ({
   disabled,
   ...buttonProps
 }: ActionButtonProps) => {
-  const plan = usePlan();
+  const getLimitMessage = useLimitMessage();
   const isLimitReached = useFeature(feature);
 
   const button = (
@@ -35,7 +34,7 @@ export const ActionButton = ({
      around it. The wrapper is focusable to keep the explanation reachable by keyboard. */
   return (
     <Tooltip
-      label={`${getLimitReachedMessage(plan, feature)} Upgrade in settings to add more.`}
+      label={`${getLimitMessage(feature)} Upgrade in settings to add more.`}
       multiline
       w={260}
     >

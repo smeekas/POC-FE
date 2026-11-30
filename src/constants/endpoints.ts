@@ -43,5 +43,12 @@ export const API_ENDPOINTS = {
     tenantDetail: (id: string) => `/platform-admin/tenants/${id}/detail`,
     tenantFeatures: (id: string) => `/platform-admin/tenants/${id}/features`,
   },
+  MEDIA: {
+    media: '/media',
+  },
+  importDocument: {
+    start: '/import',
+    status: (id: string) => `/import/${id}`,
+  },
   subscriptions: '/subscription',
 } as const;

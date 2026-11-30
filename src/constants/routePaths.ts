@@ -16,5 +16,7 @@ export const ROUTE_PATHS = {
   PLATFORM_ADMIN_FEATURES: '/platform-admin/features',
   PLATFORM_ADMIN_TENANT_DETAIL: (id: string) => `/platform-admin/tenants/${id}`,
   ACCEPT_INVITATION: '/accept',
+  IMPORT_DOCUMENT: '/documents/import',
+  IMPORT_DOCUMENT_ID: (id: string) => `/documents/import/${id}`,
   NOT_FOUND: '*',
 } as const;

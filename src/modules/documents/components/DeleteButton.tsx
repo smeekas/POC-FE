@@ -1,4 +1,4 @@
-import { TrashIcon } from '@radix-ui/react-icons';
+import { Trash2Icon } from 'lucide-react';
 import { Button } from '@mantine/core';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
@@ -51,7 +51,7 @@ export const DeleteButton = ({
         type='button'
         variant='subtle'
         color='red'
-        leftSection={<TrashIcon width={16} height={16} />}
+        leftSection={<Trash2Icon size={16} />}
         disabled={disabled || isPending}
         onClick={() => setConfirming(true)}
       >

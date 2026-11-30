@@ -28,8 +28,8 @@ import useUpdateDocument from '../hooks/useUpdateDocument';
 
 import styles from './CreateDocumentPage.module.css';
 import { HasTagFeature } from '../../../guards/HasTagsFeature';
-import { usePlan } from '../../../hooks/usePlan';
 import { useIsViewer } from '../hooks/useIsViewer';
+import { useFeatureValue } from '../../../hooks/useFeatureValue';
 
 /**
  * The one form behind both creating and editing a document.
@@ -40,7 +40,7 @@ import { useIsViewer } from '../hooks/useIsViewer';
 export const CreateDocumentPage = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-  const { tags: hasTags } = usePlan();
+  const hasTags = useFeatureValue<boolean>('document_tags');
   const docId = !id ? null : +id;
   const editMode = !!docId;
   const { data: docData, isLoading: isDocumentLoading } = useGetDocument(docId);

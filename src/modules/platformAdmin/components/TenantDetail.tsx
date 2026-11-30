@@ -14,7 +14,6 @@ import { ROUTE_PATHS } from '../../../constants/routePaths';
 import type { TenantDetailRes } from '../dto/detail.dto';
 
 import styles from './TenantDetail.module.css';
-import TenantFeatureList from './TenantFeatureList/TenantFeatureList';
 import TenantFeatureListContainer from './TenantFeatureList/TenantFeatureListContainer';
 
 type TenantDetailProps = {
@@ -25,7 +24,7 @@ function TenantDetail({ data }: TenantDetailProps) {
   /* Avatar falls back to grey rather than the accent, so the tenant mark has to name the
      theme's primary colour explicitly for it to follow `theme.primaryColor`. */
   const { primaryColor } = useMantineTheme();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();  
 
   const onTabChange = (value: string | null) => {
     if (!value) return;

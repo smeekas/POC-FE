@@ -1,8 +1,4 @@
-import {
-  ExclamationTriangleIcon,
-  HomeIcon,
-  RocketIcon,
-} from '@radix-ui/react-icons';
+import { HouseIcon, RocketIcon, TriangleAlertIcon } from 'lucide-react';
 import { SimpleGrid } from '@mantine/core';
 
 import { StatCard } from '../../../components/ui/StatCard';
@@ -31,14 +27,14 @@ export const TenantOverviewCards = () => {
         label='Tenants'
         value={overview?.tenantCount}
         hint='Workspaces on the platform'
-        icon={<HomeIcon />}
+        icon={<HouseIcon size={18} />}
       />
 
       <StatCard
         label='Paid tenants'
         value={overview?.paidTenants}
         hint={share(overview?.paidTenants, overview?.tenantCount)}
-        icon={<RocketIcon />}
+        icon={<RocketIcon size={18} />}
         color='green'
       />
 
@@ -50,7 +46,7 @@ export const TenantOverviewCards = () => {
             ? share(overview.atLimit, overview.tenantCount)
             : 'All within plan limits'
         }
-        icon={<ExclamationTriangleIcon />}
+        icon={<TriangleAlertIcon size={18} />}
         color={overview?.atLimit ? 'red' : 'gray'}
       />
     </SimpleGrid>

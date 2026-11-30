@@ -13,7 +13,7 @@ import {
 import DataTable from '../../../components/common/DataTable/DataTable';
 import { getInvitedMemberColumns } from '../columns/invitedMembers.columns';
 import { useGetInvitedMembers } from '../hooks/useGetInvitedMembers';
-import { PlusIcon } from '@radix-ui/react-icons';
+import { PlusIcon } from 'lucide-react';
 import { UserRole } from '../../../constants/role';
 import {
   INVITE_FORM_DEFAULT_VALUES,
@@ -115,14 +115,8 @@ export const InvitedMembersTable = () => {
       {
         onSuccess(data) {
           if (data.status === 200) {
-            toast.success(data.data.statusMessage);
             if (revoke) handleRevokeClose();
             if (resend) handleResendClose();
-          }
-        },
-        onError(error) {
-          if (isAxiosError(error)) {
-            toast.error(error.response?.data?.message);
           }
         },
       },
@@ -145,8 +139,8 @@ export const InvitedMembersTable = () => {
           </Group>
 
           <ActionButton
-            feature='user'
-            leftSection={<PlusIcon />}
+            feature='org_members'
+            leftSection={<PlusIcon size={16} />}
             onClick={() => handleOpenChange(true)}
           >
             Invite

@@ -23,6 +23,8 @@ import PlatformAdminGuard from '../guards/PlatformAdminGuard';
 import TenantUserGuard from '../guards/TenantUserGuard';
 import PlatformAdminFeatureFlagPage from '../modules/platformAdmin/pages/PlatformAdminFeatureFlagPage';
 import TenantDetailPage from '../modules/platformAdmin/pages/TenantDetailPage';
+import { ImportDocumentPage } from '../modules/importDocuments/pages/ImportDocumentPage';
+import ImportDocumentStatus from '../modules/importDocuments/pages/ImportDocumentStatus';
 
 /**
  * The application route tree.
@@ -73,6 +75,14 @@ export const appRouteTree: AppRouteNode[] = [
               {
                 path: 'documents/:id',
                 element: CreateDocumentPage,
+              },
+              {
+                path: 'documents/import',
+                element: ImportDocumentPage,
+              },
+              {
+                path: 'documents/import/:id',
+                element: ImportDocumentStatus,
               },
               {
                 path: 'members',

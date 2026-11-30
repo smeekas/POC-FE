@@ -36,7 +36,7 @@ export const MembersTable = () => {
     <>
       {/* Sits at the top of the page rather than beside the invite button further down:
           a full workspace is the first thing to say about the member list. */}
-      <LimitGuard feature='user' />
+      <LimitGuard feature='org_members' />
 
       <Group mb='sm'>
         <SearchBar
